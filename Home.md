@@ -35,16 +35,16 @@ Scientific notation can be used to input big numbers more easily.
 
 ### Extended
 
-| Name                            | Operator     |
-|---------------------------------|--------------|
-| Exponentiation                  | `^`          |
-| Bitwise AND                     | `&`          |
-| Bitwise OR                      | `&#124;`     |
-| Left Shift                      | `<<`         |
-| Right Shift                     | `&#62;&#62;` |
-| Modulo                          | `mod`        |
-| Taking a percentage of a number | `of`         |
-| Unit conversion                 | `in`         |
+| Name                            | Operator |
+|---------------------------------|----------|
+| Exponentiation                  | `^`      |
+| Bitwise AND                     | `&`      |
+| Bitwise OR                      | `\|`     |
+| Left Shift                      | `<<`     |
+| Right Shift                     | `>>`     |
+| Modulo                          | `mod`    |
+| Taking a percentage of a number | `of`     |
+| Unit conversion                 | `in`     |
 
 ### Modifiers
 
