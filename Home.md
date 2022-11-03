@@ -35,16 +35,16 @@ Scientific notation can be used to input big numbers more easily.
 
 ### Extended
 
-| Name                            | Operator |
-|---------------------------------|----------|
-| Exponentiation                  | `^`      |
-| Bitwise AND                     | `&`      |
-| Bitwise OR                      | `\|`     |
-| Left Shift                      | `<<`     |
-| Right Shift                     | `>>`     |
-| Modulo                          | `mod`    |
-| Taking a percentage of a number | `of`     |
-| Unit conversion                 | `in`     |
+| Name                            | Operator     |
+|---------------------------------|--------------|
+| Exponentiation                  | `^`          |
+| Bitwise AND                     | `&`          |
+| Bitwise OR                      | `&#124;`     |
+| Left Shift                      | `<<`         |
+| Right Shift                     | `&#62;&#62;` |
+| Modulo                          | `mod`        |
+| Taking a percentage of a number | `of`         |
+| Unit conversion                 | `in`         |
 
 ### Modifiers
 
@@ -93,15 +93,15 @@ The multiplication sign can be left out in the following scenarios:
 
 ### Standard Functions
 
-By default, trigonometric functions use parameters in degrees.
+By default, trigonometric functions use parameters in radians and their inverse functions also return values in radians.
 
 | Description                   | Function                           | Example                  |
 |-------------------------------|------------------------------------|--------------------------|
-| Sine                          | sin                                | `sin(30)`                |
+| Sine                          | sin                                | `sin(1)`                 |
 | Arcsine                       | asin                               | `asin(.5)`               |
-| Cosine                        | cos                                | `cos(60)`                |
+| Cosine                        | cos                                | `cos(1)`                 |
 | Arccosine                     | acos                               | `acos(.5)`               |
-| Tangent                       | tan                                | `tan(30)`                |
+| Tangent                       | tan                                | `tan(1)`                 |
 | Arctangent                    | atan                               | `atan(.5)`               |
 | Natural logarithm             | ln                                 | `ln(3)`                  |
 | Logarithm                     | log(base, n)                       | `log(2, 8)`              |
@@ -274,13 +274,13 @@ Other features:
 
 ### Comments
 
-Calculations can be annotated using comments. Comments start with `#` and span the entire rest of the line.
+Calculations can be annotated using comments. Comments start with `//` and span the entire rest of the line.
 
 ```
-# This is a comment spanning the entire line
+// This is a comment spanning the entire line
 3 + 4
 sin(30)
-20% of 100 # This gives more details about the calculation
+20% of 100 // This gives more details about the calculation
 ```
 
 ### Plotting
@@ -295,9 +295,9 @@ If there are multiple re-declarations of a function, each re-declaration can be 
 
 "Cmd" is `ctrl` on Windows and Linux and `⌘` on macOS.
 
-| Description                         | Shortcut |
-|-------------------------------------|----------|
-| Comment/Uncomment selected lines    | Cmd+⇧+0  |
-| Surround selection with parentheses | Cmd+B    |
-| Copy result of current line         | Cmd+⇧+C  |
-| Format input text | Cmd+Alt+L |
+| Description                         | Shortcut  |
+|-------------------------------------|-----------|
+| Comment/Uncomment selected lines    | Cmd+Alt+N |
+| Surround selection with parentheses | Cmd+B     |
+| Copy result of current line         | Cmd+⇧+C   |
+| Format input text                   | Cmd+Alt+L |
