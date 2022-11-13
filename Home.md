@@ -274,13 +274,13 @@ Other features:
 
 ### Comments
 
-Calculations can be annotated using comments. Comments start with `//` and span the entire rest of the line.
+Calculations can be annotated using comments. Comments start with `#` and span the entire rest of the line.
 
 ```
-// This is a comment spanning the entire line
+# This is a comment spanning the entire line
 3 + 4
 sin(30)
-20% of 100 // This gives more details about the calculation
+20% of 100 # This gives more details about the calculation
 ```
 
 ### Plotting
