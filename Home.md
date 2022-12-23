@@ -141,7 +141,7 @@ f(x, y) :=
 
 ## Variables
 
-## Constants
+### Constants
 
 | Constant | Value        |
 |----------|--------------|
