@@ -19,8 +19,21 @@ Scientific notation can be used to input big numbers more easily.
 ```
 1e2
 3e5
-1E-2
 ```
+
+## Objects
+
+funcially supports using objects which encapsulate more complex data structures. Objects always follow the syntax:
+`{<name> <args>}`.
+
+The following objects can be used:
+| Name | Syntax                                           |
+|------|--------------------------------------------------|
+| date | `{date now}` / `{date <day>.<month>.<year>}`<sup>[1](#date-footnote)</sup> |
+
+---
+
+<sup><a name="date-footnote">1</a></sup>: This format can be changed in the [settings](#Settings).
 
 ## Operators
 
@@ -93,27 +106,36 @@ The multiplication sign can be left out in the following scenarios:
 
 ### Standard Functions
 
-By default, trigonometric functions use parameters in radians and their inverse functions also return values in radians.
+Trigonometric functions use parameters in radians and their inverse functions also return values in radians.
 
-| Description                   | Function                           | Example                  |
-|-------------------------------|------------------------------------|--------------------------|
-| Sine                          | sin                                | `sin(1)`                 |
-| Arcsine                       | asin                               | `asin(.5)`               |
-| Cosine                        | cos                                | `cos(1)`                 |
-| Arccosine                     | acos                               | `acos(.5)`               |
-| Tangent                       | tan                                | `tan(1)`                 |
-| Arctangent                    | atan                               | `atan(.5)`               |
-| Natural logarithm             | ln                                 | `ln(3)`                  |
-| Logarithm                     | log(base, n)                       | `log(2, 8)`              |
-| Square root                   | sqrt                               | `sqrt(25)`               |
-| Cube root                     | cbrt                               | `cbrt(1000)`             |
-| Root                          | root(index, n)                     | `root(2, 8)`             |
-| Absolute value                | abs                                | `abs(-10)`               |
-| Flooring                      | floor                              | `floor(3.5)`             |
-| Ceiling                       | ceil                               | `ceil(20.2)`             |
-| Clamping                      | clamp(n, start, end)               | `clamp(5, 0, 2)`         |
-| Map from one range to another | map(n, start1, end1, start2, end2) | `map(5, 0, 10, 20, 100)` |
-| Rounding                      | round                              | `round(5.2)`             |
+To use degrees, simply convert the units:
+```
+sin(30°)
+asin(.5) in °
+```
+
+| Description                        | Function                              | Example                          |
+|------------------------------------|---------------------------------------|----------------------------------|
+| Sine                               | sin                                   | `sin(1)`                         |
+| Arcsine                            | asin                                  | `asin(.5)`                       |
+| Cosine                             | cos                                   | `cos(1)`                         |
+| Arccosine                          | acos                                  | `acos(.5)`                       |
+| Tangent                            | tan                                   | `tan(1)`                         |
+| Arctangent                         | atan                                  | `atan(.5)`                       |
+| Cotangent                          | cot                                   | `cot(1)`                         |
+| Arccotangent                       | acot                                  | `acot(.5)`                       |
+| Natural logarithm                  | ln                                    | `ln(3)`                          |
+| Logarithm                          | log(base, n)                          | `log(2, 8)`                      |
+| Square root                        | sqrt                                  | `sqrt(25)`                       |
+| Cube root                          | cbrt                                  | `cbrt(1000)`                     |
+| Root                               | root(index, n)                        | `root(2, 8)`                     |
+| Absolute value                     | abs                                   | `abs(-10)`                       |
+| Flooring                           | floor                                 | `floor(3.5)`                     |
+| Lerping                            | lerp(a, b, t)                         | `lerp(0, 50, .5)`                |
+| Ceiling                            | ceil                                  | `ceil(20.2)`                     |
+| Clamping                           | clamp(n, start, end)                  | `clamp(5, 0, 2)`                 |
+| Map from one range to another      | map(n, start1, end1, start2, end2)    | `map(5, 0, 10, 20, 100)`         |
+| Rounding (optional decimal places) | round(n) / round(n, \<decimal places\>) | `round(5.2)` / `round(5.123, 2)` |
 
 ### Custom functions
 
@@ -212,16 +234,21 @@ Units are defined with a name and an optional *unit prefix*.
 
 Units and unit prefixes are case-sensitive.
 
-| Prefix | Value |
-|--------|-------|
-| `m`    | 1e-3  |
-| `c`    | 1e-2  |
-| `d`    | 1e-1  |
-| `h`    | 1e2   |
-| `k`    | 1e3   |
-| `M`    | 1e6   |
-| `G`    | 1e9   |
-| `T`    | 1e12  |
+| Prefix | Name  | Value |
+|--------|-------|-------|
+| `n`    | Nano  | 1e-9  |
+| `m`    | Milli | 1e-3  |
+| `c`    | Centi | 1e-2  |
+| `d`    | Deci  | 1e-1  |
+| `h`    | Hecto | 1e2   |
+| `k`    | Kilo  | 1e3   |
+| `M`    | Mega  | 1e6   |
+| `G`    | Giga  | 1e9   |
+| `T`    | Tera  | 1e12  |
+| `P`    | Peta  | 1e15  |
+| `E`    | Exa   | 1e18  |
+| `Z`    | Zetta | 1e21  |
+| `Y`    | Yotta | 1e24  |
 
 Unit prefixes can be used without a unit and thus act like a modifier (e.g. `3k = 3000`).
 
@@ -243,7 +270,7 @@ side's is converted into the left hand side's unit.
 
 ### Currencies
 
-funcially supports currencies from [exchangerates.host](https://exchangerates.host), like `EUR` or `USD`.
+funcially supports currencies from [exchangerate.host](https://exchangerate.host), like `EUR` or `USD`.
 These can be used the same way as units. funcially updates the exchange rates on every startup and saves them
 for when there is no internet connection available.
 
@@ -262,6 +289,20 @@ If the left hand side has a unit, the unit's number is converted and the unit is
 255km in hex	    => 0xFF Kilometers
 ```
 
+## Settings
+
+There are some settings, which allow the user to customize funcially to their preferences.
+
+The settings can be accessed via `File>Settings` in the GUI, or via the `set` and `get` commands in the CLI.
+
+### `set` and `get` commands
+
+Syntax: `set <setting> = <value>`, `get <setting>`
+
+A setting is always specified by a "path", delimited by dots.
+
+For both, a question mark behind `<setting>` may be used to list available settings (e.g. `set ?` or `set date ?`).
+
 ## GUI
 
 Other features:
@@ -270,7 +311,8 @@ Other features:
 - Syntax highlighting
 - Installation with installers
 - Available on Desktop and Web. The web version can be downloaded to be available offline, and can thus be used
-  on e.g. tablets
+  on e.g. Android tablets
+- Searching
 
 ### Comments
 
@@ -287,7 +329,7 @@ sin(30)
 
 The GUI supports plotting **single argument** functions. When declaring a single argument function,
 a checkbox appears in the output column, allowing the function to be selected to show in the plot.
-The plot can be brought up via the button in the top left ("Open/Close Plot").
+The plot can be brought up via the button in the top right ("🗠 Plot").
 
 If there are multiple re-declarations of a function, each re-declaration can be shown individually.
 
@@ -301,3 +343,5 @@ If there are multiple re-declarations of a function, each re-declaration can be 
 | Surround selection with parentheses | Cmd+B     |
 | Copy result of current line         | Cmd+⇧+C   |
 | Format input text                   | Cmd+Alt+L |
+| Search                              | Cmd+F     |
+| Go to line                          | Cmd+G     |
